@@ -5,6 +5,13 @@ import crypto from "crypto";
 
 export const createOrder = async (req, res) => {
   try {
+    if (!razorpay) {
+      return res.status(500).json({
+        message:
+          "Razorpay is not configured. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to server/.env.",
+      });
+    }
+
     const { planId, amount, credits } = req.body;
     if (!amount || !credits) {
       return res.status(400).json({ message: "Invalid plan data" });
@@ -37,6 +44,13 @@ export const createOrder = async (req, res) => {
 
 export const verifyPayment = async (req, res) => {
   try {
+    if (!razorpay) {
+      return res.status(500).json({
+        message:
+          "Razorpay is not configured. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to server/.env.",
+      });
+    }
+
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } =
       req.body;
 

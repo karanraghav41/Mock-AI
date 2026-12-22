@@ -14,8 +14,13 @@ function Auth() {
     const dispatch = useDispatch();
 
    const handleGoogleAuth = async () => {
+      if (!auth || !provider) {
+        alert("Google Sign-In is not configured yet. Add VITE_FIREBASE_API_KEY to client/.env.");
+        return;
+      }
+
       try {
-        const response = await signInWithPopup(auth,provider)
+        const response = await signInWithPopup(auth, provider)
          let User = response.user;
          let name = User.displayName;
          let email = User.email;
